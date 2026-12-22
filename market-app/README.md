@@ -14,7 +14,7 @@ Then open `http://localhost:8000`. A local HTTP server is required for the insta
 
 ## Public demo and hosted live-data backend
 
-The public sample-data demo is published at [https://kaifi45.github.io/GFPGAN/market-app/](https://kaifi45.github.io/GFPGAN/market-app/) by the GitHub Pages workflow. Pages serves static files only, so that link intentionally shows sample forex data.
+The GitHub Pages workflow publishes the sample-data demo at [https://kaifi45.github.io/GFPGAN/market-app/](https://kaifi45.github.io/GFPGAN/market-app/) once Pages is enabled for the repository. Pages serves static files only, so that link intentionally shows sample forex data.
 
 For live quotes, deploy the full app using the root `render.yaml` blueprint on Render. Configure `TWELVE_DATA_API_KEY` in the Render service's environment settings; do not add the key to the repository. The Render URL will be your secure, same-origin app/API URL. Deployment requires your own Render account and provider key; the repository cannot create a hosting account or configure your private provider credentials.
 
