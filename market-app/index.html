@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10191b">
+    <meta name="description" content="A sample dashboard for forex market analysis and marketing workflows.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <title>Northstar — Market & Growth</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#overview" aria-label="Northstar home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>northstar<span class="brand-period">.</span></span>
+        </a>
+        <p class="nav-caption">WORKSPACE</p>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-item" data-view="forex"><span class="nav-icon">↗</span>Forex markets</button>
+          <button class="nav-item" data-view="costs"><span class="nav-icon">$</span>Trading costs</button>
+          <button class="nav-item" data-view="marketing"><span class="nav-icon">◎</span>Marketing</button>
+          <button class="nav-item" data-view="workflow"><span class="nav-icon">☷</span>Daily workflow</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="demo-note"><span class="status-dot"></span><span><strong>Demo workspace</strong><small>Sample data only</small></span></div>
+          <div class="profile">
+            <div class="avatar">JD</div>
+            <span><strong>Jordan Davis</strong><small>Workspace preview</small></span>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="section-label">Overview</strong></div>
+          <div class="top-actions">
+            <span class="today-label"><span class="live-dot"></span> DAILY BRIEFING</span>
+            <button class="icon-button" id="share-button" aria-label="Copy share link" title="Copy share link">↗</button>
+            <button class="install-button" id="install-button" hidden>Install app</button>
+          </div>
+        </header>
+
+        <section class="view active" id="overview-view" aria-labelledby="page-title">
+          <div class="page-heading">
+            <div><p class="eyebrow"><span id="overview-date"></span> <span class="sample-tag">SAMPLE</span></p><h1 id="page-title">Good morning, Jordan <span class="wave">✳</span></h1><p class="subheading">Your daily market and growth snapshot, all in one place.</p></div>
+            <button class="period-button" data-period="Today">Today <span>⌄</span></button>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-label">WATCHLIST MOVERS <span class="metric-icon green">↗</span></div><strong class="metric-value">4 <small>of 8</small></strong><div class="metric-foot"><span class="positive">↑ 2</span> vs. previous session</div></article>
+            <article class="metric-card"><div class="metric-label">CAMPAIGN REACH <span class="metric-icon violet">◎</span></div><strong class="metric-value">24.8k</strong><div class="metric-foot"><span class="positive">↑ 12.6%</span> this week</div></article>
+            <article class="metric-card"><div class="metric-label">TASKS COMPLETED <span class="metric-icon amber">✓</span></div><strong class="metric-value">7 <small>/ 10</small></strong><div class="progress-track"><span style="width:70%"></span></div></article>
+            <article class="metric-card"><div class="metric-label">ACTIVE CAMPAIGNS <span class="metric-icon blue">◉</span></div><strong class="metric-value">3</strong><div class="metric-foot">Across <strong>2 channels</strong></div></article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel chart-panel">
+              <div class="panel-heading"><div><p class="eyebrow">MARKET WATCH <span class="sample-tag" id="market-data-label">SAMPLE</span></p><h2>Today's market pulse</h2></div><label class="select-wrap"><span class="sr-only">Choose currency pair</span><select id="pair-select"><option value="EUR/USD">EUR / USD</option><option value="GBP/USD">GBP / USD</option><option value="USD/JPY">USD / JPY</option><option value="AUD/USD">AUD / USD</option></select></label></div>
+              <div class="quote-line"><strong id="quote-value">1.0842</strong><span id="quote-change" class="positive">+0.34%</span><span class="quote-caption" id="quote-caption">Illustrative quote · not live</span></div>
+              <div class="chart-wrap"><canvas id="market-chart" role="img" aria-label="Illustrative sample exchange-rate chart"></canvas></div>
+              <div class="chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>Now</span></div>
+              <div class="chart-footer"><span><i class="legend-line"></i>Illustrative price movement</span><button class="text-button" data-go="forex">Open market analysis <span>→</span></button></div>
+            </article>
+            <article class="panel movers-panel">
+              <div class="panel-heading"><div><p class="eyebrow">QUICK VIEW</p><h2>Watchlist</h2></div><button class="more-button" aria-label="More watchlist options">···</button></div>
+              <div class="watchlist">
+                <div class="watch-row"><span class="currency-badge">EU</span><span class="pair-name"><strong>EUR / USD</strong><small>Euro · US Dollar</small></span><span class="spark up">⌁⌁⌁</span><span class="pair-change positive">+0.34%</span></div>
+                <div class="watch-row"><span class="currency-badge">GU</span><span class="pair-name"><strong>GBP / USD</strong><small>British Pound · US Dollar</small></span><span class="spark down">⌁⌁⌁</span><span class="pair-change negative">−0.18%</span></div>
+                <div class="watch-row"><span class="currency-badge">UJ</span><span class="pair-name"><strong>USD / JPY</strong><small>US Dollar · Japanese Yen</small></span><span class="spark up">⌁⌁⌁</span><span class="pair-change positive">+0.52%</span></div>
+                <div class="watch-row"><span class="currency-badge">AU</span><span class="pair-name"><strong>AUD / USD</strong><small>Australian Dollar · US Dollar</small></span><span class="spark down">⌁⌁⌁</span><span class="pair-change negative">−0.07%</span></div>
+              </div>
+              <p class="risk-note">Illustrative figures only. Not investment advice or a recommendation to trade.</p>
+            </article>
+          </div>
+          <div class="content-grid lower-grid">
+            <article class="panel campaign-panel"><div class="panel-heading"><div><p class="eyebrow">GROWTH OVERVIEW</p><h2>Campaign performance</h2></div><button class="text-button" data-go="marketing">View all <span>→</span></button></div>
+              <div class="campaign-summary"><div><strong>24,812</strong><small>Total reach</small></div><div><strong>3.8%</strong><small>Avg. engagement</small></div><div><strong>486</strong><small>Link clicks</small></div></div>
+              <div class="mini-chart"><div class="mini-bars" aria-label="Illustrative weekly campaign reach"><i style="height:35%"></i><i style="height:52%"></i><i style="height:43%"></i><i style="height:72%"></i><i style="height:60%"></i><i style="height:86%"></i><i style="height:74%"></i></div><div class="mini-axis"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
+            </article>
+            <article class="panel tasks-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR CHECKLIST</p><h2>Daily priorities</h2></div><button class="text-button" data-go="workflow">See workflow <span>→</span></button></div>
+              <label class="task-row"><input type="checkbox" checked><span>Review overnight market summary</span><span class="task-time">09:00</span></label>
+              <label class="task-row"><input type="checkbox" checked><span>Check campaign performance</span><span class="task-time">10:30</span></label>
+              <label class="task-row"><input type="checkbox"><span>Draft today's social post</span><span class="task-time">13:00</span></label>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="forex-view" aria-labelledby="forex-title">
+          <div class="page-heading"><div><p class="eyebrow">MARKET RESEARCH <span class="sample-tag" id="market-data-label-alt">SAMPLE</span></p><h1 id="forex-title">Forex markets</h1><p class="subheading" id="market-description">Sample quotes and chart data · not live market data.</p></div></div>
+          <div class="metric-grid three-metrics">
+            <article class="metric-card"><div class="metric-label">MARKET SENTIMENT</div><strong class="metric-value">Mixed</strong><div class="metric-foot">Sample analysis · for demonstration</div></article>
+            <article class="metric-card"><div class="metric-label">PAIRS ON WATCHLIST</div><strong class="metric-value">8</strong><div class="metric-foot">Major pairs · sample list</div></article>
+            <article class="metric-card"><div class="metric-label">NEXT DATA EVENT</div><strong class="metric-value">14:00 <small>UTC</small></strong><div class="metric-foot">Example calendar entry</div></article>
+          </div>
+          <article class="panel full-chart-panel"><div class="panel-heading"><div><p class="eyebrow" id="series-label">SAMPLE PRICE SERIES</p><h2 id="forex-pair-title">EUR / USD</h2></div><label class="select-wrap"><span class="sr-only">Choose currency pair</span><select id="pair-select-alt"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option></select></label></div><div class="quote-line"><strong id="quote-value-alt">1.0842</strong><span id="quote-change-alt" class="positive">+0.34%</span></div><div class="chart-wrap large-chart"><canvas id="market-chart-alt" role="img" aria-label="Illustrative sample exchange-rate chart"></canvas></div><div class="chart-axis"><span>Past 60 min</span><span>Now</span></div><p class="risk-note">Market data can be delayed and may require a provider subscription. This demo does not connect to a broker, execute trades, or provide financial advice.</p></article>
+          <article class="panel events-panel"><div class="panel-heading"><div><p class="eyebrow">DAILY BRIEFING</p><h2>Example calendar</h2></div><span class="sample-tag">SAMPLE</span></div><div class="event-row"><span class="event-time">09:00 UTC</span><span class="event-dot"></span><span><strong>Example: regional business survey</strong><small>Illustrative event · medium impact</small></span></div><div class="event-row"><span class="event-time">14:00 UTC</span><span class="event-dot amber-dot"></span><span><strong>Example: central bank remarks</strong><small>Illustrative event · high impact</small></span></div></article>
+        </section>
+
+        <section class="view" id="costs-view" aria-labelledby="costs-title">
+          <div class="page-heading"><div><p class="eyebrow">TRADING EDUCATION · BROKER FEES VARY</p><h1 id="costs-title">Trading costs</h1><p class="subheading">A plain-language checklist of costs to verify with your broker before you trade.</p></div><span class="sample-tag">EDUCATIONAL</span></div>
+          <article class="panel cost-summary"><span class="tip-icon">ⓘ</span><div><strong>No single fee schedule fits every broker.</strong><p>Check the product, account type, holding period, funding currency, and your broker’s current terms. The costs below are categories to ask about—not live rates or a recommendation.</p></div></article>
+          <div class="cost-toolbar"><label class="cost-search"><span aria-hidden="true">⌕</span><span class="sr-only">Search trading costs</span><input id="cost-search" type="search" placeholder="Search costs or trader types"></label><span class="cost-count" id="cost-count">8 cost categories</span></div>
+          <div class="cost-grid" id="cost-grid">
+            <article class="panel cost-card" data-search="spread commission opening closing each position scalpers day traders"><div class="cost-card-heading"><span class="cost-symbol">↔</span><span class="cost-tag">PER TRADE</span></div><h2>Spread & commission</h2><p>The spread is the difference between bid and ask. Some account types also charge a commission per trade or side.</p><div class="cost-meta"><span><small>WHEN IT APPLIES</small>Opening and closing a position</span><span><small>CHECK IF YOU ARE A</small>Scalper or day trader</span></div></article>
+            <article class="panel cost-card" data-search="swap overnight financing rollover positions held swing position traders"><div class="cost-card-heading"><span class="cost-symbol">◷</span><span class="cost-tag">HOLDING COST</span></div><h2>Swap / overnight financing</h2><p>Financing may be credited or charged for positions held past the broker’s daily rollover; rates can vary by pair and day.</p><div class="cost-meta"><span><small>WHEN IT APPLIES</small>Positions held past daily rollover</span><span><small>CHECK IF YOU ARE A</small>Swing or position trader</span></div></article>
+            <article class="panel cost-card" data-search="slippage fast markets low liquidity execution scalpers news traders"><div class="cost-card-heading"><span class="cost-symbol">⌁</span><span class="cost-tag">EXECUTION</span></div><h2>Slippage</h2><p>Your execution price may differ from the requested price, particularly in fast markets or when liquidity is low.</p><div class="cost-meta"><span><small>WHEN IT APPLIES</small>Fast markets or low liquidity</span><span><small>CHECK IF YOU ARE A</small>Scalper or news trader</span></div></article>
+            <article class="panel cost-card" data-search="spread widening news releases rollover thin sessions scalpers day traders"><div class="cost-card-heading"><span class="cost-symbol">⤢</span><span class="cost-tag">MARKET CONDITIONS</span></div><h2>Spread widening</h2><p>Spreads can widen around news, rollover, market openings, or thin trading sessions.</p><div class="cost-meta"><span><small>WHEN IT APPLIES</small>News, rollover, thin sessions</span><span><small>CHECK IF YOU ARE A</small>Scalper or day trader</span></div></article>
+            <article class="panel cost-card" data-search="currency conversion funding trading non-base currency exchange rate traders funding other currencies"><div class="cost-card-heading"><span class="cost-symbol">◎</span><span class="cost-tag">FUNDING</span></div><h2>Currency conversion</h2><p>Deposits, withdrawals, or account activity in a different currency may incur conversion costs or exchange-rate markups.</p><div class="cost-meta"><span><small>WHEN IT APPLIES</small>Using a non-base currency</span><span><small>CHECK IF YOU ARE A</small>Trader funding in other currencies</span></div></article>
+            <article class="panel cost-card" data-search="deposit withdrawal bank third party payment users moving money"><div class="cost-card-heading"><span class="cost-symbol">⇄</span><span class="cost-tag">PAYMENTS</span></div><h2>Deposit & withdrawal</h2><p>Your broker, bank, or payment provider may charge transaction, processing, or intermediary fees.</p><div class="cost-meta"><span><small>WHEN IT APPLIES</small>Moving money in or out</span><span><small>CHECK IF YOU ARE A</small>Bank and third-party payment users</span></div></article>
+            <article class="panel cost-card" data-search="inactivity account unused period occasional traders dormant maintenance"><div class="cost-card-heading"><span class="cost-symbol">◌</span><span class="cost-tag">ACCOUNT</span></div><h2>Inactivity fee</h2><p>Some providers charge a fee after an account has been unused for a specified period. Terms and time limits differ.</p><div class="cost-meta"><span><small>WHEN IT APPLIES</small>Account unused for a set period</span><span><small>CHECK IF YOU ARE A</small>Occasional trader</span></div></article>
+            <article class="panel cost-card" data-search="platform service fees vps market data maintenance algorithmic traders"><div class="cost-card-heading"><span class="cost-symbol">⚙</span><span class="cost-tag">TOOLS & SERVICE</span></div><h2>Platform & service fees</h2><p>VPS hosting, premium market data, platform access, or account maintenance may have separate charges.</p><div class="cost-meta"><span><small>WHEN IT APPLIES</small>Using optional tools or services</span><span><small>CHECK IF YOU ARE A</small>Algorithmic trader</span></div></article>
+            <p class="cost-empty" id="cost-empty" hidden>No matching cost categories. Try a different search.</p>
+          </div>
+          <p class="risk-note">For education only. Check official broker documents and ask the provider to explain charges in your account currency. Costs affect net results; trading leveraged products can also result in rapid losses.</p>
+        </section>
+
+        <section class="view" id="marketing-view" aria-labelledby="marketing-title">
+          <div class="page-heading"><div><p class="eyebrow">CAMPAIGNS & AUDIENCE</p><h1 id="marketing-title">Marketing overview</h1><p class="subheading">Plan campaigns and review sample global-channel metrics.</p></div><button class="primary-button" id="new-campaign">＋ New campaign</button></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-label">TOTAL REACH <span class="metric-icon violet">◎</span></div><strong class="metric-value">24.8k</strong><div class="metric-foot"><span class="positive">↑ 12.6%</span> this week</div></article>
+            <article class="metric-card"><div class="metric-label">ENGAGEMENT RATE <span class="metric-icon green">↗</span></div><strong class="metric-value">3.8%</strong><div class="metric-foot"><span class="positive">↑ 0.6%</span> this week</div></article>
+            <article class="metric-card"><div class="metric-label">LINK CLICKS <span class="metric-icon blue">↗</span></div><strong class="metric-value">486</strong><div class="metric-foot">Across sample campaigns</div></article>
+            <article class="metric-card"><div class="metric-label">ACTIVE CAMPAIGNS <span class="metric-icon amber">◉</span></div><strong class="metric-value" id="campaign-count">3</strong><div class="metric-foot">Email · Social · Content</div></article>
+          </div>
+          <article class="panel campaign-table-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Campaigns</h2></div><span class="sample-tag">SAMPLE</span></div><div class="table-scroll"><table><thead><tr><th>CAMPAIGN</th><th>CHANNEL</th><th>STATUS</th><th>REACH</th><th>ENGAGEMENT</th></tr></thead><tbody id="campaign-list"><tr><td><span class="table-title">Weekly market digest</span><small>Audience update · Oct 20</small></td><td><span class="channel-pill">Email</span></td><td><span class="campaign-status running">● Active</span></td><td>12,480</td><td>4.2%</td></tr><tr><td><span class="table-title">Global growth notes</span><small>Social content · Oct 19</small></td><td><span class="channel-pill">Social</span></td><td><span class="campaign-status running">● Active</span></td><td>8,106</td><td>3.6%</td></tr><tr><td><span class="table-title">Product update</span><small>Product news · Oct 17</small></td><td><span class="channel-pill">Email</span></td><td><span class="campaign-status draft">● Draft</span></td><td>—</td><td>—</td></tr></tbody></table></div></article>
+          <article class="panel marketing-tip"><span class="tip-icon">✦</span><div><strong>Keep your audience informed</strong><p>Use this workspace to organize educational market updates and campaign tasks. Always clearly label sample or third-party data and avoid promising investment outcomes.</p></div></article>
+          <article class="panel marketing-tip monetization-tip"><span class="tip-icon">$</span><div><strong>Small, realistic ways to earn from an audience</strong><p>Consider a clearly labeled educational newsletter sponsorship, paid research tools, or disclosed affiliate links. Start by measuring opt-ins and reader engagement; disclose paid relationships, check local financial-promotion rules, and never promise trading profits. Revenue is not guaranteed.</p></div></article>
+        </section>
+
+        <section class="view" id="workflow-view" aria-labelledby="workflow-title">
+          <div class="page-heading"><div><p class="eyebrow">ORGANIZE YOUR DAY · <span id="workflow-date"></span></p><h1 id="workflow-title">Daily workflow</h1><p class="subheading">A simple routine for market research and marketing tasks.</p></div><span class="sample-tag">SAMPLE CHECKLIST</span></div>
+          <div class="workflow-layout"><article class="panel workflow-panel"><div class="panel-heading"><div><p class="eyebrow">TODAY'S CHECKLIST</p><h2>Today's checklist</h2></div><span class="task-count" id="task-count">2 of 5 done</span></div>
+            <div class="workflow-group"><h3>Market review <span>09:00–10:00</span></h3><label class="workflow-task"><input type="checkbox" checked><span class="checkmark"></span><span><strong>Read the daily market briefing</strong><small>Review the summary and verify any referenced data source.</small></span><span class="task-tag">Research</span></label><label class="workflow-task"><input type="checkbox" checked><span class="checkmark"></span><span><strong>Update the watchlist notes</strong><small>Record observations; do not treat them as trading advice.</small></span><span class="task-tag">Research</span></label></div>
+            <div class="workflow-group"><h3>Marketing & growth <span>10:30–14:00</span></h3><label class="workflow-task"><input type="checkbox"><span class="checkmark"></span><span><strong>Review campaign results</strong><small>Compare engagement with the previous reporting period.</small></span><span class="task-tag">Marketing</span></label><label class="workflow-task"><input type="checkbox"><span class="checkmark"></span><span><strong>Draft an educational social post</strong><small>Keep claims factual and label market data with its source.</small></span><span class="task-tag">Content</span></label><label class="workflow-task"><input type="checkbox"><span class="checkmark"></span><span><strong>Schedule the weekly email digest</strong><small>Check links, audience, and send time before publishing.</small></span><span class="task-tag">Email</span></label></div>
+          </article><aside class="panel workflow-side"><p class="eyebrow">WORKSPACE NOTE</p><h2>Keep the routine useful</h2><p>Check data sources before sharing a market update. This demo checklist stays in your browser and does not sync to an account.</p><div class="side-divider"></div><div class="side-stat"><span>Checklist progress</span><strong id="progress-label">40%</strong></div><div class="progress-track"><span id="progress-bar" style="width:40%"></span></div><p class="side-foot">Changes are saved only for this browser session.</p></aside></div>
+        </section>
+        <footer class="app-footer"><span>Northstar Workspace <span class="footer-dot">·</span> Demo build</span><span>Sample information only · Not financial advice</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>

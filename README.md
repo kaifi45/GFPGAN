@@ -33,6 +33,10 @@ It leverages rich and diverse priors encapsulated in a pretrained face GAN (*e.g
 
 :question: Frequently Asked Questions can be found in [FAQ.md](FAQ.md).
 
+An independent installable dashboard for forex, trading-cost education, and marketing workflows is available in [market-app](market-app/README.md). Its optional live quote connector requires your own provider key; it is not part of GFPGAN or a live trading service.
+
+**Public demo:** [Northstar Market & Growth](https://kaifi45.github.io/GFPGAN/market-app/) — sample data only. Live quotes require a separately configured backend and provider key.
+
 :triangular_flag_on_post: **Updates**
 
 - :white_check_mark: Add [RestoreFormer](https://github.com/wzhouxiff/RestoreFormer) inference codes.
